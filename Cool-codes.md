@@ -15,4 +15,4 @@ This is an example for 2 fasta files, for more than 2 simply write the files aft
 conda activate snakemake
 snakemake --cores 4
 ```
-Make sure all dependencies are downloaded in the snake-make environment
+Make sure all dependencies (snakemake, prodigal, diamond) are downloaded in the snake-make environment
