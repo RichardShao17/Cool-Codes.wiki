@@ -23,7 +23,7 @@ Make sure all dependencies (snakemake, prodigal, diamond) are downloaded in the 
 conda install -c bioconda minimap2
 cat *.fasta > all_genomes.fasta
 ```
-Make sure the headers for every genome are unique
+This step combines many fasta files into one. Just make sure the headers for every genome are unique.
 
 ```
 minimap2 -x ava-ont all_genomes.fasta all_genomes.fasta > all_vs_all_mapped.paf
