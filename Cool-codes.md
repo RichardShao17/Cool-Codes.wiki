@@ -16,3 +16,28 @@ conda activate snakemake
 snakemake --cores 4
 ```
 Make sure all dependencies (snakemake, prodigal, diamond) are downloaded in the snake-make environment
+
+### Making circular genomic plots with arrows linking common genes
+
+``` 
+conda install -c bioconda minimap2
+cat *.fasta > all_genomes.fasta
+```
+Make sure the headers for every genome are unique
+
+```
+minimap2 -x ava-ont all_genomes.fasta all_genomes.fasta > all_vs_all_mapped.paf
+```
+This step allows you to compare every genome with every other genome to look for similarities. The next steps are in R.
+```
+bed1<-all_vs_all_mapped[c(1,3,4,11)]
+bed2<-all_vs_all_mapped[c(6,8,9,11)]
+
+df = data.frame(name = c("contig_125", "contig_24", "contig_24$", "contig_255","contig_32", "contig_348","contig_371","contig_458", "contig_464","contig_564","contig_690","contig_788","contig_940","contig_98"),
+                start = c(0,0,0,0,0,0,0,0,0,0,0,0,0,0),
+                end = c(10000000,10000000,10000000,10000000,10000000,10000000,10000000,10000000,10000000,10000000,10000000,10000000,10000000,10000000),
+                stringsAsFactors = FALSE)
+circos.genomicInitialize(df)
+circos.genomicLink(bed1, bed2, col = rand_color(nrow(bed1)), border = NA)
+```
+The end points for each genome (10000000) is a placeholder currently, it should be exactly the length of the respective sequence.
