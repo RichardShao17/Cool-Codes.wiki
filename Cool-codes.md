@@ -47,7 +47,7 @@ circos.genomicLink(bed1, bed2, col = rand_color(nrow(bed1)), border = NA)
 ```
 The end points for each genome (10000000) is a placeholder currently, it should be exactly the length of the respective sequence, which you can find using the one-liner above.
 
-### Picking out the annotation of genes which are syntenic.
+### Picking out the annotation of genes which are syntenic
 
 ```
 filename = NULL
