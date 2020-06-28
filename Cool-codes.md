@@ -46,3 +46,19 @@ circos.genomicInitialize(df)
 circos.genomicLink(bed1, bed2, col = rand_color(nrow(bed1)), border = NA)
 ```
 The end points for each genome (10000000) is a placeholder currently, it should be exactly the length of the respective sequence, which you can find using the one-liner above.
+
+### Picking out the annotation of genes which are syntenic.
+
+```
+filename = NULL
+for (i in 1:dim(d.sub)[1]){
+  for (j in 1:dim(all_genomes)[1]){
+    if (!is.na(all_genomes$V4[j]) && ((d.sub$V3[i] < all_genomes$V4[j] && all_genomes$V4[j] < d.sub$V4[i]) ||
+          (d.sub$V3[i] < all_genomes$V5[j] && all_genomes$V5[j] < d.sub$V4[i])) &&
+         d.sub$V1[i] == all_genomes$V1[i]){
+      filename = rbind(filename, all_genomes[j,])
+    }
+  }
+}
+```
+If the start OR end point in all_genomes (annotated genes) are contained in the start and end sites of d.sub (synteny output) AND it is the same genome name, only then do we want to keep it. d.sub$V3 and d.sub$4 are respectively the start and end. Same with all_genomes$V4 and all_genomes$V4.
