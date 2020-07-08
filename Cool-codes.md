@@ -50,15 +50,15 @@ The end points for each genome (10000000) is a placeholder currently, it should 
 ### Picking out the annotation of genes which are syntenic
 
 ```
-filename = NULL
+df = NULL
 for (i in 1:dim(d.sub)[1]){
-  for (j in 1:dim(all_genomes)[1]){
-    if (!is.na(all_genomes$V4[j]) && ((d.sub$V3[i] < all_genomes$V4[j] && all_genomes$V4[j] < d.sub$V4[i]) ||
-          (d.sub$V3[i] < all_genomes$V5[j] && all_genomes$V5[j] < d.sub$V4[i])) &&
-         d.sub$V1[i] == all_genomes$V1[i]){
-      filename = rbind(filename, all_genomes[j,])
+  for (j in 1:dim(all_genomes_clean)[1]){
+    if (!is.na(all_genomes_clean$V4[j]) && ((d.sub$V3[i] < all_genomes_clean$V4[j] && all_genomes_clean$V4[j] < d.sub$V4[i]) ||
+          (d.sub$V3[i] < all_genomes_clean$V5[j] && all_genomes_clean$V5[j] < d.sub$V4[i])) && d.sub$V1[i] == all_genomes_clean$V1[j]){
+      df = rbind(df, all_genomes_clean[j,])
     }
   }
 }
-```
-If the start OR end point in all_genomes (annotated genes) are contained in the start and end sites of d.sub (synteny output) AND it is the same genome name, only then do we want to keep it. d.sub$V3 and d.sub$4 are respectively the start and end. Same with all_genomes$V4 and all_genomes$V4.
+
+``
+If the start OR end point in all_genomes (PROKKA annotated genes) are contained in the start and end sites of d.sub (synteny output) AND it is the same genome name, only then do we want to keep it. d.sub$V3 and d.sub$4 are respectively the start and end. Same with all_genomes$V4 and all_genomes$V4.
